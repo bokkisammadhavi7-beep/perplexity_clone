@@ -1,0 +1,381 @@
+/* Base Styles & Resets */
+:root {
+    --bg-color: #FDFEFE;
+    --text-primary: #192E32; /* Deep dark teal for main text */
+    --search-bg: #F0F2F3;
+    --search-placeholder: #5F737C;
+    --accent-teal: #1F838C;
+    --accent-blue: #3E8B99; /* For the cursor */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+}
+
+.icon-btn:hover {
+    opacity: 0.7;
+}
+
+.nav-icon {
+    font-size: 1.8rem;
+}
+
+/* Top Right Collection Stack Mock */
+.collections-placeholder {
+    width: 60px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    cursor: pointer;
+}
+
+.cards-stack {
+    position: relative;
+    width: 48px;
+    height: 40px;
+}
+
+.card {
+    position: absolute;
+    border-radius: 6px;
+    background: #EAECEC;
+    box-shadow: -1px 2px 5px rgba(0,0,0,0.15);
+}
+
+.card-back {
+    top: 6px;
+    right: 0px;
+    width: 44px;
+    height: 32px;
+    transform: rotate(10deg);
+    background: #D5DBDE; /* Slightly darker */
+    z-index: 1;
+}
+
+.card-front {
+    top: 2px;
+    right: 4px;
+    width: 44px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    z-index: 2;
+    background: #FAFAFA;
+    border: 1px solid #D5DBDE;
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+/* Decorative images for the front card to mimic the screenshot */
+.card-deco {
+    position: absolute;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+}
+.deco-1 {
+    width: 50%;
+    left: 0;
+    background-color: #A3C5D6;
+}
+.deco-2 {
+    width: 50%;
+    right: 0;
+    background-color: #8CA0AE;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 80px; /* offset for search bar */
+}
+
+.brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 400; /* Clean thin look */
+    letter-spacing: -1.5px;
+    color: var(--text-primary);
+    margin-bottom: 6rem; /* Moves text up slightly above vertical center */
+}
+
+/* Footer & Search */
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 1rem 1.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to top, var(--bg-color) 70%, transparent);
+}
+
+.search-container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--search-bg);
+    border-radius: 28px;
+    padding: 0.5rem 0.6rem;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 2px 8px rgba(0,0,0,0.03);
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.search-container:focus-within {
+    background-color: #FFFFFF;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 8px 16px rgba(0,0,0,0.05);
+    border: 1px solid #E5E8E9;
+}
+
+#chat-form {
+    width: 100%;
+}
+
+.search-inputs {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.left-actions, .right-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+}
+
+.right-actions {
+    gap: 0.4rem;
+}
+
+.action-btn, .search-icon-btn, .mic-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+    color: var(--search-placeholder);
+    border-radius: 50%;
+}
+
+.action-btn { font-size: 1.3rem; }
+.search-icon-btn { font-size: 1.1rem; margin-left: -2px; }
+
+.action-btn:hover, .search-icon-btn:hover, .mic-btn:hover {
+    background: rgba(0,0,0,0.04);
+    color: var(--text-primary);
+}
+
+.input-area {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    position: relative;
+}
+
+#chat-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-size: 1.05rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    outline: none;
+    caret-color: transparent; /* Use custom caret */
+}
+
+#chat-input::placeholder {
+    color: var(--search-placeholder);
+    font-weight: 400;
+}
+
+/* Simulated blue blinking cursor */
+.simulated-caret {
+    position: absolute;
+    left: 8px; /* Adjusted to sit right before placeholder */
+    width: 2px;
+    height: 1.2rem;
+    background-color: var(--accent-blue);
+    animation: blink 1s step-end infinite;
+    display: block;
+}
+
+/* Hide custom caret when user types */
+#chat-input:focus + .simulated-caret,
+#chat-input:not(:placeholder-shown) ~ .simulated-caret {
+    display: none;
+}
+#chat-input:focus {
+    caret-color: var(--accent-blue);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.submit-btn {
+    width: 38px;
+    height: 38px;
+    background-color: var(--accent-teal);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #176B76;
+    transform: scale(1.05);
+}
+
+/* Chat container updates (for when chat is active) */
+#chat-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 0 1rem;
+    display: none; /* Hidden on initial view to match screenshot exactly */
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Response Blocks */
+.user-msg {
+    align-self: flex-end;
+    background: #F1F3F3;
+    padding: 0.8rem 1.2rem;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 80%;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.bot-msg {
+    align-self: flex-start;
+    padding: 0.8rem 0;
+    max-width: 95%;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.bot-msg h1, .bot-msg h2, .bot-msg h3 {
+    margin-top: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+}
+
+.bot-msg p {
+    margin-bottom: 0.8rem;
+}
+
+.bot-msg code {
+    background-color: #F1F3F3;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.bot-msg pre {
+    background-color: #1A1F22;
+    color: #FFF;
+    padding: 1.2rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.bot-msg pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+/* Attachment Indicator */
+#attachment-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    margin: 0.4rem 0.5rem 0.2rem 0.5rem;
+    background-color: #EAECEC;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    width: max-content;
+    max-width: 90%;
+}
+
+#attachment-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+#remove-attachment-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--search-placeholder);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#remove-attachment-btn:hover {
+    color: #FF5A5A;
+}
+
+/* Responsive Overrides */
+@media (min-width: 768px) {
+    .main-content {
+        padding-bottom: 6rem;
+    }
+}
